@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMANEC: The Final Decryption</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: #121212; color: #e0e0e0; font-family: 'Poppins', sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow-x: hidden; }
+        #bg-music { display: none; }
+        .container { width: 90%; max-width: 600px; text-align: center; z-index: 10; }
+        
+        /* SCREEN START */
+        #start-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; animation: fadeIn 2s ease; }
+        .LOGO.png{ width: 100px; height: 100px; background: #333; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; border: 2px solid #555; box-shadow: 0 0 20px rgba(255, 255, 255, 0.1); font-weight: bold; font-size: 2em; color: #fff; }
+        .intro-text { font-size: 1rem; line-height: 1.6; margin-bottom: 30px; color: #b0b0b0; }
+        .highlight { color: #ffffff; font-weight: 600; }
+        .btn-start { padding: 12px 40px; background-color: #333; color: white; border: 1px solid #555; font-family: 'Poppins', sans-serif; font-size: 1.2rem; cursor: pointer; transition: all 0.3s; letter-spacing: 2px; }
+        .btn-start:hover { background-color: #e0e0e0; color: #121212; box-shadow: 0 0 15px rgba(255, 255, 255, 0.3); }
+
+        /* SCREEN GAME */
+        #game-screen { display: none; padding: 20px 0; animation: slideUp 1s ease; }
+        .cipher-box { background: #1e1e1e; padding: 15px; border: 1px solid #333; margin-bottom: 20px; font-family: 'Courier New', monospace; color: #ff5252; font-size: 0.85rem; word-break: break-all; }
+        .clue-item { text-align: left; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #222; }
+        .clue-symbol { font-weight: bold; color: #fff; background: #333; padding: 2px 8px; border-radius: 4px; margin-right: 5px; font-size: 0.9rem; }
+        .clue-text { font-size: 0.95rem; margin-top: 8px; color: #ccc; }
+        .input-answer { width: 100%; padding: 10px; margin-top: 10px; background: #2a2a2a; border: 1px solid #444; color: white; font-family: 'Poppins', sans-serif; outline: none; }
+        .input-answer:focus { border-color: #fff; }
+        .btn-decrypt { width: 100%; padding: 15px; background: #000; border: 1px solid #fff; color: #fff; font-weight: bold; cursor: pointer; margin-top: 20px; font-family: 'Poppins', sans-serif; }
+        .btn-decrypt:hover { background: #fff; color: #000; }
+        
+        #result-area { margin-top: 25px; display: none; background: #1a1a1a; padding: 20px; border: 1px dashed #444; }
+        .success-link { display: inline-block; padding: 12px 25px; background: #ffffff; color: #000; text-decoration: none; font-weight: 700; border-radius: 4px; margin-top: 15px; font-size: 0.9rem; transition: 0.3s; }
+        .success-link:hover { background: #cccccc; }
+        
+        .footer-wm { margin-top: 40px; font-size: 0.65rem; color: #444; letter-spacing: 2px; text-transform: uppercase; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-16.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="start-screen" class="container">
+        <div class="LOGO.png">S</div>
+        <h1>SMANEC RIDDLE</h1>
+        <p class="intro-text">
+            "Kalian berhasil masuk sejauh ini. Tapi di sini... kita baru saja mencegat sebuah jalur komunikasi gelap yang berisi jejak-jejak sejarah, logika sains, dan teka-teki bahasa yang sengaja disamarkan.<br><br>
+            <span class="highlight">Jangan cuma baca apa yang tertulis, tapi cari apa yang terselubung.</span><br><br>
+            Kalau kamu cuma pakai insting, kamu bakal terjebak di labirin yang sama selamanya."
+        </p>
+        <button class="btn-start" onclick="startGame()">INITIATE SYSTEM</button>
+        <div class="footer-wm">Created by SMA Necrovaltz 2025</div>
+    </div>
+
+    <div id="game-screen" class="container">
+        <h2>DECRYPT COMMUNICATION</h2>
+        <div class="cipher-box">
+            ENCRYPTED_URL: https://whatsapp.com/channel/00**-b$u#9i+++O-qn$q#534
+        </div>
+        
+        <div class="clue-item">
+            <span class="clue-symbol">**</span>
+            <p class="clue-text">Kalau kau mencariku di peta perdagangan dunia, aku adalah kode dari logam merah yang ditukar demi rempah. (Angka)</p>
+            <input type="text" id="ans1" class="input-answer" placeholder="Masukan kode...">
+        </div>
+
+        <div class="clue-item">
+            <span class="clue-symbol">$</span>
+            <p class="clue-text">Di laboratorium, aku adalah gas saraf yang sangat beracun. Tapi kalau kau melihatku sebagai angka Romawi, aku adalah hasil dari 10 ditambah 5. (CAPSLOCK)</p>
+            <input type="text" id="ans2" class="input-answer" placeholder="Masukan kode...">
+        </div>
+
+        <div class="clue-item">
+            <span class="clue-symbol">++</span>
+            <p class="clue-text">Namaku berarti 'Satu' dalam bahasa daerah. Aku sering terlihat di bungkusan yang ada di kantin atau tongkrongan dengan angka 234. (Besar, Kecil, kecil)</p>
+            <input type="text" id="ans3" class="input-answer" placeholder="Masukan kode...">
+        </div>
+
+        <div class="clue-item">
+            <span class="clue-symbol">##</span>
+            <p class="clue-text">Anak kecil masuk ke sini setelah lulus PAUD. Tapi di zaman Belanda, aku bukan tempat bermain, melainkan sistem di mana rakyat dipaksa menanam kopi dan tebu sampai lelah. (Besar, Kecil)</p>
+            <input type="text" id="ans4" class="input-answer" placeholder="Masukan kode...">
+        </div>
+
+        <div class="clue-item">
+            <span class="clue-symbol">--</span>
+            <p class="clue-text">Kalau mau nonton film kualitas paling jernih (HD), kau mencariku. Tapi bagi para pahlawan yang dibuang ke Papua oleh penjajah, aku adalah tempat pengasingan yang penuh rawa dan sunyi. (CAPSLOCK)</p>
+            <input type="text" id="ans5" class="input-answer" placeholder="Masukan kode...">
+        </div>
+
+
+        <div class="footer-wm">Created by SMA Necrovaltz 2025</div>
+    </div>
+
+    <script>
+        function startGame() {
+            const audio = document.getElementById("bg-music");
+            audio.volume = 0.4;
+            audio.play().catch(e => console.log("Music interaction required"));
+            document.getElementById("start-screen").style.display = "none";
+            document.getElementById("game-screen").style.display = "block";
+            window.scrollTo(0, 0);
+        }
+
+        function generateLink() {
+            // Mengambil input apapun yang diketik peserta
+            let p1 = document.getElementById("ans1").value.trim(); // **
+            let p2 = document.getElementById("ans2").value.trim(); // $
+            let p3 = document.getElementById("ans3").value.trim(); // ++
+            let p4 = document.getElementById("ans4").value.trim(); // ##
+            let p5 = document.getElementById("ans5").value.trim(); // #
+
+            // Menyusun link berdasarkan urutan simbol di URL asli lo
+            // whatsapp.com/channel/00[**]-b[$]u[#]i[++]O-qn[##]q534
+            let finalUrl = `https://whatsapp.com/channel/00${p1}-b${p2}u${p5}i${p3}O-qn${p4}q534`;
+            
+            // Tampilkan area hasil tanpa validasi (biar mereka tebak sendiri)
+            document.getElementById("result-area").style.display = "block";
+            document.getElementById("final-link").href = finalUrl;
+            
+            // Scroll ke bawah otomatis biar keliatan link-nya
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
